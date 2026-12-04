@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Face — IKJUN AHN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+  <div class="room on" aria-hidden="true">
+    <div class="pool"></div>
+    <div class="pendant"><span class="cord"></span><span class="socket"></span><span class="bulb"></span></div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">IKJUN AHN</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+  </header>
+
+  <main class="inner project">
+    <a class="back" href="index.html#work">Back to all work</a>
+    <p class="eyebrow">Project 02</p>
+    <h1>Mood Face</h1>
+
+
+    <div class="sketch">
+      <div id="sketch-holder" role="img" aria-label="Mood Face — interactive p5.js sketch"></div>
+    </div>
+
+    <div class="project-body">
+      <dl class="details">
+        <dt>Tools</dt><dd>p5.js</dd>
+        <dt>Course</dt><dd>Critical Computation Lab</dd>
+        <dt>Year</dt><dd>2026</dd>
+        <dt>Controls</dt><dd>Move the mouse · Click · L key</dd>
+      </dl>
+      <p class="description">A face that stretches and reshapes itself as you move the mouse: the eyes, mouth and outline all respond through map(). Click to change its color, and press L to make it shout.</p>
+    </div>
+
+    <nav class="pager" aria-label="Projects">
+      <a href="project-1.html">Previous — Road to Rainier</a>
+      <a href="project-3.html">Next — Neon Spiral Clock</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a href="mailto:ikjun1217@gmail.com">Contact — ikjun1217@gmail.com</a>
+    <span>&copy; IKJUN AHN</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+  <script src="sketches/project-2/sketch.js"></script>
+</body>
+</html>

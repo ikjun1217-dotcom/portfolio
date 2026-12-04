@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Notes — IKJUN AHN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+  <div class="room on" aria-hidden="true">
+    <div class="pool"></div>
+    <div class="pendant"><span class="cord"></span><span class="socket"></span><span class="bulb"></span></div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">IKJUN AHN</a>
+    <nav aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="notes.html" aria-current="page">Notes</a>
+    </nav>
+  </header>
+
+  <main class="inner notes">
+    <p class="eyebrow">Lab notes — Critical Computation Lab</p>
+    <h1 class="page-title">What I learned<br>this semester.</h1>
+
+    <ol class="notes-list">
+      <li>
+        <span class="num">01</span>
+        <div>
+          <h2>Code is a medium for storytelling, not just logic.</h2>
+          <p>At the start of the semester, I saw programming mainly as math and syntax. Building my autobiographical p5.js game changed that—turning my journey from Korea to Seattle to New York into playable mechanics showed me that variables, loops, and conditions can express personal emotion and narrative just as much as music or visual design.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div>
+          <h2>Good interaction lives in the invisible details.</h2>
+          <p>I learned that what makes a project feel responsive is often what the user doesn't directly see. Separating the visual sprite size from the actual hit-box in my dodging stage, darkening the background for readability, and adding particle explosions taught me to always test my work from the user's perspective rather than just checking if the code runs.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div>
+          <h2>Breaking through technical walls—from p5.js 2.0 bugs to building from scratch.</h2>
+          <p>Adapting to p5.js 2.0 was one of the hardest parts of the semester, especially when familiar methods like <code>preload()</code> and <code>p5.sound</code> broke. Instead of getting stuck, I learned to isolate one problem at a time—switching to <code>async/await</code> for assets and native JavaScript <code>Audio</code> objects for BGM. That same step-by-step mindset helped me transition into building this multi-page HTML and CSS portfolio in VS Code.</p>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <a href="mailto:ikjun1217@gmail.com">Contact — ikjun1217@gmail.com</a>
+    <span>&copy; IKJUN AHN</span>
+  </footer>
+
+</body>
+</html>

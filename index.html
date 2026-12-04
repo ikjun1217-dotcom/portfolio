@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IKJUN AHN — Creative Technologist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+ 
+  <input type="checkbox" id="light" class="light-input">
+
+ 
+  <script>
+    const light = document.getElementById('light');
+    if (sessionStorage.getItem('light') === 'on' || location.hash === '#work') {
+      light.checked = true;
+      document.documentElement.classList.add('restored'); // skip the flicker
+    }
+    light.addEventListener('change', () => {
+      sessionStorage.setItem('light', light.checked ? 'on' : 'off');
+      document.documentElement.classList.remove('restored');
+    });
+  </script>
+
+ 
+  <div class="room" aria-hidden="true">
+    <div class="pool"></div>
+    <div class="pendant">
+      <span class="cord"></span>
+      <span class="socket"></span>
+      <span class="bulb"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">IKJUN AHN</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <span class="dark-only">Portfolio</span>
+  </header>
+
+  <label for="light" class="switch">
+    <span class="plate">
+      <span class="screw"></span>
+      <span class="slot"><span class="toggle"></span></span>
+      <span class="screw"></span>
+    </span>
+    <span class="switch-label">
+      <span class="when-off">Turn on the light</span>
+      <span class="when-on">Click to turn off</span>
+    </span>
+  </label>
+
+  <p class="corner corner-left">Creative Technologist</p>
+
+  <main>
+    <section class="hero">
+      <h1>Ideas,<br>switched on.</h1>
+      <p class="intro">I build the moment an idea leaves the mind and lights up on screen.</p>
+      <div class="hero-meta">
+        <a href="#work" class="scroll-cue"><svg class="arrow" width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Selected work (07)</a>
+        <span>Creative Technologist</span>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <h2>Selected Work</h2>
+
+      <ul class="grid">
+        <li>
+          <a class="card" href="project-1.html">
+            <figure><img src="images/project-1.png" alt="Still from Road to Rainier"></figure>
+            <div class="meta"><h3>Road to Rainier</h3><span>2026</span></div>
+            <p class="cat">p5.js · Animation</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-2.html">
+            <figure><img src="images/project-2.png" alt="Still from Mood Face"></figure>
+            <div class="meta"><h3>Mood Face</h3><span>2026</span></div>
+            <p class="cat">p5.js · Interaction</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-3.html">
+            <figure><img src="images/project-3.png" alt="Still from Neon Spiral Clock"></figure>
+            <div class="meta"><h3>Neon Spiral Clock</h3><span>2026</span></div>
+            <p class="cat">p5.js · Experimental clock</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-4.html">
+            <figure><img src="images/project-4.png" alt="Still from Relic Legs"></figure>
+            <div class="meta"><h3>Relic Legs</h3><span>2026</span></div>
+            <p class="cat">p5.js · Collaboration</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-5.html">
+            <figure><img src="images/project-5.png" alt="Still from Woofer Illusion"></figure>
+            <div class="meta"><h3>Woofer Illusion</h3><span>2026</span></div>
+            <p class="cat">p5.js · Optical illusion</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-6.html">
+            <figure><img src="images/project-6.png" alt="Still from The Emotional Orbit of TFT"></figure>
+            <div class="meta"><h3>The Emotional Orbit of TFT</h3><span>2026</span></div>
+            <p class="cat">p5.js · Data portrait</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="project-7.html">
+            <figure><img src="images/project-7.png" alt="Still from Origin Stories"></figure>
+            <div class="meta"><h3>Origin Stories</h3><span>2026</span></div>
+            <p class="cat">p5.js · Game</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="mailto:ikjun1217@gmail.com">Contact — ikjun1217@gmail.com</a>
+    <label for="light" class="off-link">Turn off the light</label>
+  </footer>
+
+</body>
+</html>

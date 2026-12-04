@@ -1,0 +1,624 @@
+/* 
+   IKJUN — Portfolio  |  "Dark Room" concept
+   CCLab Assignment 8, Part 2 (CSS only, no JavaScript)
+    */
+
+/* 1. Design */
+:root {
+  --dark: #0A0A0A;        /* room with the light off   */
+  --wall: #E7E6E2;        /* room with the light on    */
+  --ink: #111111;         /* main text                 */
+  --text: #3A3A38;        /* body copy                 */
+  --muted: #5A5A57;       /* labels on the lit wall    */
+  --muted-dark: #8A8A8A;  /* labels in the dark        */
+  --line: #CFCEC9;        /* dividers                  */
+  --card: #D6D5D0;        /* image placeholders        */
+
+  --pad: clamp(24px, 6.7vw, 96px);
+  --sans: "Inter", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--wall);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease 0.15s;
+}
+
+/* The home page starts in the dark */
+body.home { background: var(--dark); }
+body.home:has(#light:checked) { background: var(--wall); }
+
+h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* Small monospaced labels used all over the site */
+.site-header, .eyebrow, .switch-label, .corner, .cat, .meta span,
+.hero-meta, .site-footer, .back, .pager, .details dt, .num,
+.about-section h2, figcaption {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Animated underline for text links */
+.site-header nav a, .hero-meta a, .site-footer a, .off-link, .back, .pager a, .links a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.3s ease;
+}
+.site-header nav a:hover, .hero-meta a:hover, .site-footer a:hover, .off-link:hover,
+.back:hover, .pager a:hover, .links a:hover,
+.site-header nav a[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- 3. The room (background, light, bulb) ---------- */
+/* The room stays at the top of the page, so the bulb scrolls away
+   with the hero instead of following you down. The wall colour below
+   it comes from the body background. */
+.room {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--dark);
+  transition: background-color 0.6s ease 0.15s;
+}
+
+/* Soft pool of light under the bulb */
+.pool {
+  position: absolute;
+  left: 50%;
+  top: calc(200px - 55vh);
+  width: 120vw;
+  height: 110vh;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0;
+}
+
+.pendant {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cord   { width: 1.5px; height: 170px; background: #1E1E1E; }
+.socket { width: 16px; height: 12px; border-radius: 2px; background: #1A1A1A; }
+.bulb {
+  width: 34px;
+  height: 40px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #141414;
+  border: 1px solid #262626;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Light ON: the checkbox is checked (home) or the room has .on (other pages) */
+#light:checked ~ .room,
+.room.on { background: var(--wall); }
+
+#light:checked ~ .room .pool,
+.room.on .pool { opacity: 1; }
+
+#light:checked ~ .room .cord,
+#light:checked ~ .room .socket,
+.room.on .cord,
+.room.on .socket { background: #2A2A2A; }
+
+#light:checked ~ .room .bulb,
+.room.on .bulb {
+  background: #FFFEFA;
+  border-color: #E2E1DC;
+  box-shadow: 0 0 40px 18px rgba(255, 253, 246, 0.9),
+              0 0 120px 60px rgba(255, 253, 246, 0.5);
+}
+
+/* The bulb flickers a few times before it stays on */
+#light:checked ~ .room .pool,
+#light:checked ~ .room .bulb { animation: flicker 0.7s linear both; }
+
+@keyframes flicker {
+  0%      { opacity: 0.2; }
+  10%     { opacity: 1; }
+  18%     { opacity: 0.25; }
+  30%     { opacity: 1; }
+  38%     { opacity: 0.4; }
+  55%, 100% { opacity: 1; }
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 52px var(--pad) 0;
+  color: var(--ink);
+}
+.site-header .logo { text-decoration: none; font-size: 13px; }
+.site-header nav { display: flex; gap: 40px; }
+.dark-only { display: none; }
+
+/* In the dark: only the name and a small label */
+.home .site-header { color: var(--muted-dark); }
+#light:not(:checked) ~ .site-header nav { display: none; }
+#light:not(:checked) ~ .site-header .dark-only { display: inline; }
+#light:checked ~ .site-header { color: var(--ink); }
+
+/* Labels in the corners while it's dark */
+.corner { position: fixed; bottom: 56px; color: var(--muted-dark); }
+.corner-left  { left: var(--pad); }
+.corner-right { right: var(--pad); }
+#light:checked ~ .corner { display: none; }
+
+/* ---------- 5. The light switch ---------- */
+/* Hide the real checkbox but keep it usable with the keyboard */
+.light-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: fixed;
+  top: calc(50vh - 70px);
+  right: 12vw;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  cursor: pointer;
+  color: #9A9A9A;
+  user-select: none;
+}
+/* Once the light is on, the switch stays on the wall (scrolls away) */
+#light:checked ~ .switch { position: absolute; color: var(--muted); }
+
+/* A faint breathing glow that says "click me" in the dark */
+.switch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  animation: breathe 3s ease-in-out infinite;
+}
+#light:checked ~ .switch::before { display: none; }
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+.plate {
+  position: relative;
+  width: 88px;
+  height: 140px;
+  border-radius: 14px;
+  background: #151515;
+  border: 1px solid #2A2A2A;
+  transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.screw {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #2C2C2C;
+}
+.screw:first-child { top: 13px; }
+.screw:last-child  { bottom: 13px; }
+
+.slot {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: 30px;
+  height: 62px;
+  margin-left: -15px;
+  border-radius: 8px;
+  background: #0D0D0D;
+  transition: background-color 0.4s;
+}
+.toggle {
+  position: absolute;
+  top: 30px;            /* down = off */
+  left: 0;
+  width: 30px;
+  height: 32px;
+  border-radius: 8px;
+  background: #2B2B2B;
+  border: 1px solid #383838;
+  transition: top 0.18s cubic-bezier(0.3, 1.6, 0.6, 1), background-color 0.3s;
+}
+
+.switch:hover .plate { border-color: #4A4A4A; }
+
+/* Switch ON */
+#light:checked ~ .switch .plate {
+  background: #F6F6F3;
+  border-color: #D4D3CE;
+  box-shadow: 8px 16px 28px rgba(0, 0, 0, 0.14);
+}
+#light:checked ~ .switch:hover .plate { border-color: #BDBCB7; }
+#light:checked ~ .switch .screw  { background: #CFCEC9; }
+#light:checked ~ .switch .slot   { background: #E4E3DF; }
+#light:checked ~ .switch .toggle {
+  top: 0;               /* up = on */
+  background: #FFFFFF;
+  border-color: #D9D8D3;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Keyboard focus ring on the plate */
+#light:focus-visible ~ .switch .plate { outline: 2px solid #FFFFFF; outline-offset: 6px; }
+#light:checked:focus-visible ~ .switch .plate { outline-color: var(--ink); }
+
+/* Label text under the switch */
+.switch-label { font-size: 11px; }
+.when-on { display: none; }
+#light:checked ~ .switch .when-off { display: none; }
+#light:checked ~ .switch .when-on  { display: inline; }
+
+/* ---------- 6. Content only appears when the light is on ---------- */
+#light:not(:checked) ~ main,
+#light:not(:checked) ~ .site-footer { display: none; }
+
+#light:checked ~ main,
+#light:checked ~ .site-footer { animation: fadeUp 0.9s ease 0.45s both; }
+
+.page main { animation: fadeUp 0.7s ease both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 7. Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 160px var(--pad) 120px;
+}
+.hero h1 {
+  font-size: clamp(52px, 10.3vw, 148px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.intro {
+  margin-top: 40px;
+  max-width: 26em;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.hero-meta {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+}
+
+/* Down arrow next to "Selected work " */
+.scroll-cue { display: inline-flex; align-items: center; gap: 12px; }
+.scroll-cue .arrow { flex: none; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50%      { transform: translateY(3px); }
+}
+
+/* Coming back to the home page with the light already on:
+   no flicker, no fade, no colour transition */
+.restored body,
+.restored .room { transition: none; }
+.restored #light:checked ~ .room .pool,
+.restored #light:checked ~ .room .bulb,
+.restored #light:checked ~ main,
+.restored #light:checked ~ .site-footer { animation: none; }
+
+/* ---------- 8. Selected work ---------- */
+.work { padding: 120px var(--pad) 160px; }
+
+.eyebrow { color: var(--muted); }
+
+.work h2, .page-title {
+  margin-top: 12px;
+  font-size: clamp(44px, 5.6vw, 80px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.grid {
+  list-style: none;
+  margin: 72px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+}
+.card:focus-visible { outline-offset: 8px; }
+
+.card figure {
+  aspect-ratio: 608 / 420;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--card);
+}
+/* Images are black & white until you hover */
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;
+}
+.card:hover img, .card:focus-visible img {
+  transform: scale(1.03);
+  filter: grayscale(0);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.meta h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+.meta span, .cat { color: var(--muted); }
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 var(--pad);
+  padding: 40px 0 56px;
+  border-top: 1px solid var(--line);
+}
+.off-link { cursor: pointer; }
+
+/* ---------- 10. Inner pages (project / about / notes) ---------- */
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 300px var(--pad) 120px;
+}
+
+.back { display: inline-block; margin-bottom: 48px; color: var(--muted); }
+
+.project h1 {
+  margin-top: 12px;
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* The sketch sits in a dark "screen", like a lit monitor in a dark room */
+.sketch {
+  margin-top: 56px;
+  display: flex;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  border-radius: 4px;
+  background: var(--dark);
+}
+.sketch iframe {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  background: #000;
+}
+
+/* p5.js canvas: never wider than the screen, keeps its proportions */
+#sketch-holder canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.details {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 12px 24px;
+}
+.details dt { color: var(--muted); }
+.details dd { margin: 0; font-size: 14px; }
+
+.description {
+  max-width: 34em;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 96px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: 72px;
+}
+.portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(1) contrast(1.05);
+}
+figcaption { margin-top: 12px; color: var(--muted); }
+
+.lead {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.about-section h2 { color: var(--muted); }
+.about-section p { font-size: 17px; line-height: 1.6; color: var(--text); }
+
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+
+/* Notes */
+.notes-list { list-style: none; margin: 72px 0 0; padding: 0; }
+.notes-list li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+.num { color: var(--muted); }
+.notes-list h2 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.notes-list p {
+  max-width: 40em;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 11. Mobile ---------- */
+@media (max-width: 720px) {
+  .cord { height: 110px; }
+  .pool { top: calc(140px - 55vh); }
+
+  .site-header { padding-top: 28px; }
+  .site-header nav { gap: 20px; }
+
+  /* Switch moves to the middle of the screen */
+  .switch,
+  #light:checked ~ .switch {
+    position: absolute;
+    top: 250px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .corner { bottom: 32px; font-size: 11px; }
+
+  .hero {
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding-top: 480px;
+  }
+  .hero-meta { bottom: 40px; }
+  .hero-meta span { display: none; }
+
+  .work { padding-top: 80px; }
+  .grid { grid-template-columns: 1fr; gap: 48px; }
+
+  .inner { padding-top: 220px; }
+  .project-body,
+  .about-grid,
+  .about-section,
+  .notes-list li { grid-template-columns: 1fr; }
+  .about-section, .notes-list li { gap: 12px; }
+}
+
+/* Respect people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
